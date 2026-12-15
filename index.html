@@ -474,19 +474,27 @@
   }
 
   function say(line) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(line);
-    voice.lang = "en-IN";
-    voice.rate = 0.95;
-    window.speechSynthesis.speak(voice);
-  }
+  if (!("speechSynthesis" in window)) return;
 
-  document.querySelector("#previous").addEventListener("click", () => showPage(current - 1, true));
-  document.querySelector("#next").addEventListener("click", () => {
-    if (current === pages.length - 1) showPage(0, true);
-    else showPage(current + 1, true);
-  });
+  const voices = speechSynthesis.getVoices();
+  const englishVoices = voices.filter(v => v.lang.toLowerCase().startsWith("en"));
+  const feminineName = /female|woman|girl|zira|heera|samantha|susan|jenny|aria|karen/i;
+
+  const chosenVoice =
+    englishVoices.find(v => feminineName.test(v.name)) ||
+    englishVoices.find(v => v.lang.toLowerCase() === "en-in") ||
+    englishVoices[0];
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(line);
+  voice.voice = chosenVoice || null;
+  voice.lang = chosenVoice?.lang || "en-IN";
+  voice.pitch = 1.2;
+  voice.rate = 0.95;
+
+  speechSynthesis.speak(voice);
+}
 
   document.querySelectorAll("[data-speak]").forEach(button => {
     button.addEventListener("click", () => say(button.dataset.speak));
