@@ -1,79 +1,498 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayushri Vispute | My Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushri Vispute | My Portfolio</title>
+<style>
+  :root {
+    --ink: #403339;
+    --plum: #75475f;
+    --rose: #eeb5b4;
+    --peach: #ffd4b8;
+    --cream: #fff9f1;
+    --lavender: #e9e2f7;
+  }
 
-  <style>
-    body {
-      margin: 0;
-      padding: 40px 20px;
-      background-color: #fff4ed;
-      color: #3d302b;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
+  * { box-sizing: border-box; }
 
-    main {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 35px;
-      background-color: #ffffff;
-      border: 2px solid #f3c7ad;
-      border-radius: 18px;
-    }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: var(--ink);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, #fff8 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 16%, #fff9 0 3px, transparent 4px),
+      linear-gradient(135deg, #f7cdbd, #e8dcf5 55%, #f7dce2);
+    background-size: 90px 90px, 130px 130px, auto;
+  }
 
-    h1 {
-      color: #a84f32;
-      margin-bottom: 8px;
-    }
+  .book {
+    width: min(100%, 850px);
+    min-height: 560px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 26px;
+    background: var(--cream);
+    box-shadow: 0 25px 80px #573c5033;
+  }
 
-    h2 {
-      color: #a84f32;
-      margin-top: 28px;
-    }
+  .book::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    bottom: 22px;
+    width: 1px;
+    background: #eadfd9;
+    opacity: .7;
+  }
 
-    a {
-      color: #8d432c;
-    }
+  .page {
+    display: none;
+    min-height: 560px;
+    padding: clamp(24px, 6vw, 55px);
+    animation: turnIn .55s ease both;
+  }
 
-    .hello {
-      color: #765c50;
-      font-size: 1.1rem;
+  .page.active { display: flex; }
+
+  @keyframes turnIn {
+    from { opacity: 0; transform: rotateY(-12deg) translateX(18px); }
+    to { opacity: 1; transform: rotateY(0) translateX(0); }
+  }
+
+  .cover, .split {
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .cover { text-align: center; flex-direction: column; justify-content: center; }
+  .split { flex-direction: row; }
+
+  h1, h2, p { margin-top: 0; }
+  h1 {
+    margin-bottom: 12px;
+    color: var(--plum);
+    font: 700 clamp(2.5rem, 8vw, 5rem)/1.05 Georgia, serif;
+  }
+
+  h2 {
+    margin-bottom: 13px;
+    color: var(--plum);
+    font: 700 clamp(1.8rem, 5vw, 3rem)/1.1 Georgia, serif;
+  }
+
+  p { font-size: 1.08rem; line-height: 1.75; }
+
+  .eyebrow {
+    margin-bottom: 10px;
+    color: #9a6c83;
+    font-size: .82rem;
+    font-weight: bold;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  .subtitle { color: #786872; font-size: 1.15rem; }
+
+  .text { flex: 1 1 52%; max-width: 490px; }
+
+  .character-side {
+    flex: 0 1 300px;
+    display: grid;
+    justify-items: center;
+    gap: 15px;
+  }
+
+  .speech {
+    max-width: 280px;
+    padding: 13px 17px;
+    border: 1px solid #f0c5cc;
+    border-radius: 18px 18px 18px 4px;
+    color: #68475c;
+    background: white;
+    text-align: center;
+    font: 600 1rem/1.5 "Trebuchet MS", Arial, sans-serif;
+    box-shadow: 0 7px 20px #75475f12;
+  }
+
+  /* A simple original illustrated character made from CSS shapes */
+  .girl {
+    position: relative;
+    width: 190px;
+    height: 275px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hair-back {
+    position: absolute;
+    top: 37px;
+    left: 42px;
+    width: 108px;
+    height: 130px;
+    border-radius: 55px 55px 42px 42px;
+    background: #49313a;
+  }
+
+  .hair-back::before, .hair-back::after {
+    content: "";
+    position: absolute;
+    top: 55px;
+    width: 28px;
+    height: 92px;
+    border-radius: 20px;
+    background: #49313a;
+  }
+
+  .hair-back::before { left: -5px; transform: rotate(7deg); }
+  .hair-back::after { right: -5px; transform: rotate(-7deg); }
+
+  .face {
+    position: absolute;
+    z-index: 1;
+    top: 51px;
+    left: 55px;
+    width: 82px;
+    height: 96px;
+    border-radius: 45% 45% 48% 48%;
+    background: #f2c5a8;
+    box-shadow: inset 0 -4px #e6ad91;
+  }
+
+  .fringe {
+    position: absolute;
+    z-index: 2;
+    top: 42px;
+    left: 55px;
+    width: 84px;
+    height: 42px;
+    border-radius: 48% 52% 35% 20%;
+    background: #49313a;
+    transform: rotate(-4deg);
+  }
+
+  .eye {
+    position: absolute;
+    top: 91px;
+    left: 77px;
+    z-index: 3;
+    width: 6px;
+    height: 9px;
+    border-radius: 50%;
+    background: #49313a;
+  }
+
+  .eye.right { left: 111px; }
+
+  .smile {
+    position: absolute;
+    z-index: 3;
+    top: 111px;
+    left: 88px;
+    width: 20px;
+    height: 10px;
+    border-bottom: 2px solid #a75268;
+    border-radius: 0 0 50% 50%;
+  }
+
+  .neck {
+    position: absolute;
+    z-index: 0;
+    top: 139px;
+    left: 83px;
+    width: 28px;
+    height: 30px;
+    background: #edb89c;
+  }
+
+  .body-dress {
+    position: absolute;
+    top: 158px;
+    left: 39px;
+    width: 112px;
+    height: 102px;
+    clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #9c6b9e, #d999b5);
+  }
+
+  .collar {
+    position: absolute;
+    z-index: 2;
+    top: 157px;
+    left: 78px;
+    width: 36px;
+    height: 23px;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 75% 100%, 25% 100%);
+    background: #fff1e6;
+  }
+
+  .arm {
+    position: absolute;
+    z-index: 1;
+    top: 166px;
+    left: 23px;
+    width: 24px;
+    height: 78px;
+    border-radius: 20px;
+    background: #f2c5a8;
+    transform: rotate(19deg);
+  }
+
+  .arm.wave {
+    left: 139px;
+    top: 130px;
+    height: 75px;
+    transform-origin: 50% 90%;
+    animation: wave 1s ease-in-out infinite alternate;
+  }
+
+  .arm.wave::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: -2px;
+    width: 28px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f2c5a8;
+  }
+
+  @keyframes wave {
+    from { transform: rotate(-32deg); }
+    to { transform: rotate(24deg); }
+  }
+
+  .decor {
+    display: inline-block;
+    margin: 4px;
+    padding: 7px 12px;
+    border: 1px solid #eed2dc;
+    border-radius: 999px;
+    color: #704c61;
+    background: #fff;
+    font-size: .92rem;
+  }
+
+  .contact-link { color: #814b70; font-weight: bold; }
+
+  .controls {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .controls button, .page-count { pointer-events: auto; }
+
+  .page-count {
+    color: #806f79;
+    font: .9rem Arial, sans-serif;
+  }
+
+  .nav-button {
+    min-width: 104px;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--plum);
+  }
+
+  .speak-button {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: #704c61;
+    background: #fff;
+  }
+
+  @media (max-width: 650px) {
+    .book, .page { min-height: 690px; }
+    .split { flex-direction: column; justify-content: flex-start; text-align: center; }
+    .text { max-width: 100%; }
+    .character-side { flex: 0 0 auto; }
+    .girl { transform: scale(.82); transform-origin: top center; margin-bottom: -45px; }
+    .girl { animation: floatSmall 3s ease-in-out infinite; }
+    @keyframes floatSmall {
+      0%,100% { transform: scale(.82) translateY(0); }
+      50% { transform: scale(.82) translateY(-8px); }
     }
-  </style>
+    .controls { right: 12px; left: 12px; bottom: 12px; }
+    .nav-button { min-width: 88px; padding: 10px; }
+    .speak-button { top: 12px; right: 12px; }
+    .book::before { display: none; }
+  }
+</style>
 </head>
-
 <body>
-  <main>
-    <h1>Hi, I’m Ayushri Vispute</h1>
-    <p class="hello">Welcome to my little corner of the internet!</p>
 
-    <h2>About Me</h2>
-    <p>
-      I come from a non-technical background in mechatronics and am now
-      exploring the world of computers and programming. I’m excited to learn
-      new things and grow my skills one step at a time.
-    </p>
+<main class="book" aria-label="Ayushri's portfolio flipbook">
+  <section class="page cover active" data-page="0">
+    <div class="eyebrow">A little introduction</div>
+    <h1>Hello!</h1>
+    <p class="subtitle">Welcome to my portfolio.<br>Turn the page to meet me.</p>
+    <div class="character-side">
+      <div class="girl" aria-hidden="true">
+        <div class="hair-back"></div><div class="face"></div><div class="fringe"></div>
+        <div class="eye"></div><div class="eye right"></div><div class="smile"></div>
+        <div class="neck"></div><div class="body-dress"></div><div class="collar"></div>
+        <div class="arm"></div><div class="arm wave"></div>
+      </div>
+      <div class="speech" id="speechBubble">Hi there! I’m excited to show you around.</div>
+    </div>
+  </section>
 
-    <h2>Things I Enjoy</h2>
-    <p>
-      I love reading books, travelling, and listening to music.
-    </p>
+  <section class="page split" data-page="1">
+    <button class="speak-button" data-speak="Hi! I’m Ayushri Vispute. Welcome to my portfolio.">🔊 Speak</button>
+    <div class="text">
+      <div class="eyebrow">Page one · Meet me</div>
+      <h2>Hi, I’m Ayushri!</h2>
+      <p>I’m Ayushri Vispute. I come from a mechatronics background and am now exploring the world of computers and programming.</p>
+      <p>I’m learning step by step, building projects, and discovering what I can create with technology.</p>
+    </div>
+    <div class="character-side">
+      <div class="girl" aria-hidden="true">
+        <div class="hair-back"></div><div class="face"></div><div class="fringe"></div>
+        <div class="eye"></div><div class="eye right"></div><div class="smile"></div>
+        <div class="neck"></div><div class="body-dress"></div><div class="collar"></div>
+        <div class="arm"></div><div class="arm wave"></div>
+      </div>
+      <div class="speech">Hi! I’m Ayushri. It’s lovely to meet you!</div>
+    </div>
+  </section>
 
-    <h2>What I’m Learning</h2>
-    <p>
-      I’m learning programming languages and working toward becoming a
-      confident programmer. Every expert starts as a beginner, and I’m ready
-      to keep practicing.
-    </p>
+  <section class="page split" data-page="2">
+    <button class="speak-button" data-speak="I enjoy reading books, travelling, and listening to music.">🔊 Speak</button>
+    <div class="text">
+      <div class="eyebrow">Page two · Things I love</div>
+      <h2>Curious by nature</h2>
+      <p>When I’m away from my screen, I enjoy reading books, travelling, and listening to music.</p>
+      <span class="decor">📚 Reading</span>
+      <span class="decor">✈️ Travelling</span>
+      <span class="decor">🎵 Music</span>
+    </div>
+    <div class="character-side">
+      <div class="girl" aria-hidden="true">
+        <div class="hair-back"></div><div class="face"></div><div class="fringe"></div>
+        <div class="eye"></div><div class="eye right"></div><div class="smile"></div>
+        <div class="neck"></div><div class="body-dress"></div><div class="collar"></div>
+        <div class="arm"></div><div class="arm wave"></div>
+      </div>
+      <div class="speech">Books, new places, and music make every day more interesting!</div>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <p>
-      You can reach me at
-      <a href="mailto:ayushriv7@gmail.com">ayushriv7@gmail.com</a>.
-    </p>
-  </main>
+  <section class="page split" data-page="3">
+    <button class="speak-button" data-speak="I’m learning programming languages and working toward becoming a confident programmer. Every expert starts as a beginner.">🔊 Speak</button>
+    <div class="text">
+      <div class="eyebrow">Page three · My goals</div>
+      <h2>Learning as I go</h2>
+      <p>I’m learning programming languages and building my confidence in the computer field.</p>
+      <p>My goal is to keep practising, ask questions, and become an excellent programmer in my own way.</p>
+    </div>
+    <div class="character-side">
+      <div class="girl" aria-hidden="true">
+        <div class="hair-back"></div><div class="face"></div><div class="fringe"></div>
+        <div class="eye"></div><div class="eye right"></div><div class="smile"></div>
+        <div class="neck"></div><div class="body-dress"></div><div class="collar"></div>
+        <div class="arm"></div><div class="arm wave"></div>
+      </div>
+      <div class="speech">Every expert started by learning one new thing. You’ve got this!</div>
+    </div>
+  </section>
+
+  <section class="page split" data-page="4">
+    <button class="speak-button" data-speak="Thanks for visiting my portfolio. You can contact me by email.">🔊 Speak</button>
+    <div class="text">
+      <div class="eyebrow">Last page · Say hello</div>
+      <h2>Thanks for visiting!</h2>
+      <p>I’m just getting started, and this portfolio will grow as I learn and create more projects.</p>
+      <p>Email: <a class="contact-link" href="mailto:ayushriv7@gmail.com">ayushriv7@gmail.com</a></p>
+      <p class="subtitle">Thanks for turning the pages with me.</p>
+    </div>
+    <div class="character-side">
+      <div class="girl" aria-hidden="true">
+        <div class="hair-back"></div><div class="face"></div><div class="fringe"></div>
+        <div class="eye"></div><div class="eye right"></div><div class="smile"></div>
+        <div class="neck"></div><div class="body-dress"></div><div class="collar"></div>
+        <div class="arm"></div><div class="arm wave"></div>
+      </div>
+      <div class="speech">Bye for now! I hope you enjoyed my portfolio!</div>
+    </div>
+  </section>
+
+  <nav class="controls" aria-label="Flipbook navigation">
+    <button id="previous" class="nav-button">← Back</button>
+    <span id="pageCount" class="page-count">Cover · 1 of 5</span>
+    <button id="next" class="nav-button">Next →</button>
+  </nav>
+</main>
+
+<script>
+  const pages = [...document.querySelectorAll(".page")];
+  const pageCount = document.querySelector("#pageCount");
+  let current = 0;
+
+  const pageNames = ["Cover", "Meet me", "Things I love", "My goals", "Say hello"];
+  const spokenLines = [
+    "Hello! Welcome to my portfolio. Turn the page to meet me.",
+    "Hi! I’m Ayushri Vispute. Welcome to my portfolio.",
+    "I enjoy reading books, travelling, and listening to music.",
+    "I’m learning programming languages and working toward becoming a confident programmer. Every expert starts as a beginner.",
+    "Thanks for visiting my portfolio. You can contact me by email."
+  ];
+
+  function showPage(index, speak = false) {
+    current = Math.max(0, Math.min(pages.length - 1, index));
+    pages.forEach((page, i) => {
+      page.classList.toggle("active", i === current);
+      page.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    pageCount.textContent = `${pageNames[current]} · ${current + 1} of ${pages.length}`;
+    document.querySelector("#previous").disabled = current === 0;
+    document.querySelector("#next").textContent = current === pages.length - 1 ? "Start again ↻" : "Next →";
+    if (speak) say(spokenLines[current]);
+  }
+
+  function say(line) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(line);
+    voice.lang = "en-IN";
+    voice.rate = 0.95;
+    window.speechSynthesis.speak(voice);
+  }
+
+  document.querySelector("#previous").addEventListener("click", () => showPage(current - 1, true));
+  document.querySelector("#next").addEventListener("click", () => {
+    if (current === pages.length - 1) showPage(0, true);
+    else showPage(current + 1, true);
+  });
+
+  document.querySelectorAll("[data-speak]").forEach(button => {
+    button.addEventListener("click", () => say(button.dataset.speak));
+  });
+
+  showPage(0, false);
+</script>
 </body>
 </html>
